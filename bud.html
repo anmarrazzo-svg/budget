@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Budget Mensile</title>
+  <meta name="theme-color" content="#f5f5f7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Budget" />
+  <style>
+    :root {
+      --bg: #f2f2f7;
+      --card: #ffffff;
+      --text: #111111;
+      --muted: #6e6e73;
+      --line: #e5e5ea;
+      --accent: #007aff;
+      --success: #34c759;
+      --radius: 24px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom) 14px;
+    }
+
+    .app {
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 14px 0 40px;
+    }
+
+    h1 {
+      margin: 12px 0 6px;
+      font-size: 32px;
+    }
+
+    .sub {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+    }
+
+    .field { margin-bottom: 12px; }
+
+    label {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 19px;
+      background: #fafafa;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mini {
+      background: var(--card);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .mini .title {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .mini .value {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .mini .desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .row:last-child { border-bottom: none; }
+
+    .amount {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .green { color: var(--success); }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .primary { background: var(--accent); color: white; }
+    .secondary { background: #e9f2ff; color: var(--accent); }
+
+    .small { font-size: 13px; color: var(--muted); }
+    .install { background: #eef7ff; border: 1px dashed #b8d7ff; }
+  </style>
+</head>
+
+<body>
+<div class="app">
+  <h1>Budget Mensile</h1>
+  <div class="sub">Versione iPhone pronta da usare</div>
+
+
+  <div class="card">
+    <h2>Entrate e Spese</h2>
+
+    <div class="field"><label>Stipendio</label><input id="stipendio" type="number"></div>
+    <div class="field"><label>Prestito Michela</label><input id="michela" type="number"></div>
+    <div class="field"><label>Assegno Unico</label><input id="assegno" type="number"></div>
+
+    <div class="field"><label>Mutuo</label><input id="mutuo" type="number"></div>
+    <div class="field"><label>Asilo</label><input id="asilo" type="number"></div>
+    <div class="field"><label>Fastweb</label><input id="fastweb" type="number"></div>
+    <div class="field"><label>Corrente</label><input id="corrente" type="number"></div>
+    <div class="field"><label>Telefono</label><input id="telefono" type="number"></div>
+    <div class="field"><label>Parrucchiere</label><input id="parrucchiere" type="number"></div>
+    <div class="field"><label>Benzina</label><input id="benzina" type="number"></div>
+    <div class="field"><label>Prestito</label><input id="prestito" type="number"></div>
+    <div class="field"><label>Sigarette</label><input id="sigarette" type="number"></div>
+
+    <div class="actions">
+      <button class="primary" onclick="salva()">Salva</button>
+      <button class="secondary" onclick="resetta()">Reset</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="mini"><div class="title">INTESA</div><div class="value" id="intesa"></div></div>
+    <div class="mini"><div class="title">FINECO</div><div class="value" id="fineco"></div></div>
+    <div class="mini"><div class="title">CONTANTI</div><div class="value" id="contanti"></div></div>
+    <div class="mini"><div class="title">SIGARETTE</div><div class="value" id="sigOut"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><div>Residuo</div><div class="amount" id="residuo"></div></div>
+    <div class="row"><div>Risparmio</div><div class="amount green" id="risparmio"></div></div>
+    <div class="row"><div>Sfizio</div><div class="amount" id="sfizio"></div></div>
+  </div>
+</div>
+
+<script>
+const defaults = {
+  stipendio: 1900,
+  michela: 115,
+  assegno: 230,
+  mutuo: 600,
+  asilo: 195,
+  fastweb: 70,
+  corrente: 90,
+  telefono: 10,
+  parrucchiere: 10,
+  benzina: 150,
+  prestito: 50,
+  sigarette: 300,
+};
+
+const ids = Object.keys(defaults);
+
+function euro(n) {
+  return new Intl.NumberFormat('it-IT', {
+    style: 'currency',
+    currency: 'EUR'
+  }).format(n || 0);
+}
+
+function get(id) {
+  return parseFloat(document.getElementById(id).value) || 0;
+}
+
+function calcola() {
+  const entrate = get('stipendio') + get('michela') + get('assegno');
+
+  const intesa = get('mutuo') + get('asilo');
+  const fineco = get('fastweb') + get('corrente') + get('telefono') + get('prestito');
+  const contanti = get('benzina') + get('parrucchiere');
+
+  const residuo = entrate - intesa - fineco - contanti - get('sigarette');
+  const risparmio = residuo * 0.7;
+  const sfizio = residuo - risparmio;
+
+  document.getElementById('intesa').textContent = euro(intesa);
+  document.getElementById('fineco').textContent = euro(fineco);
+  document.getElementById('contanti').textContent = euro(contanti);
+  document.getElementById('sigOut').textContent = euro(get('sigarette'));
+  document.getElementById('residuo').textContent = euro(residuo);
+  document.getElementById('risparmio').textContent = euro(risparmio);
+  document.getElementById('sfizio').textContent = euro(sfizio);
+}
+
+function salva() {
+  ids.forEach(id => localStorage.setItem(id, get(id)));
+  calcola();
+}
+
+function resetta() {
+  ids.forEach(id => localStorage.removeItem(id));
+  init();
+}
+
+function init() {
+  ids.forEach(id => {
+    document.getElementById(id).value = localStorage.getItem(id) ?? defaults[id];
+    document.getElementById(id).addEventListener('input', calcola);
+  });
+  calcola();
+}
+
+init();
+</script>
+</body>
+</html>
